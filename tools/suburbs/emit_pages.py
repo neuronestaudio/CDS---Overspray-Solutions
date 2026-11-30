@@ -20,7 +20,7 @@ import mode_pool as MP
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 BASE = "https://cardetailingsolutions.com.au"  # the live domain since 18 Sep 2026; never the vercel.app host
-CSSV = "72"
+CSSV = "80"
 MAPJSV = "4"
 ZONE_COLOUR = {"casey": "#e5484d", "south": "#e8a33d", "east": "#9b7bea",
                "hills": "#3fb67a", "north": "#4aa3d8", "bay": "#22b8c9",
@@ -163,8 +163,9 @@ def head(title, desc, canonical, ld, extra_meta="", nav=None):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{BASE}/{canonical}">
-<meta property="og:image" content="{BASE}/assets/img/logo-cds-ceramic.png">
+<meta property="og:image" content="{BASE}/assets/img/og-cds.jpg">
 <link rel="shortcut icon" href="assets/img/favicon.ico">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
@@ -191,16 +192,16 @@ def suburb_page(slug):
     region, zone = REGION_OF[slug], ZONE_OF[slug]
     ps = "ceramic-coating-" + slug
 
-    title = "Ceramic Coating %s%s | Mobile &amp; In-Studio &mdash; CDS" % (
+    title = "Mobile Car Detailing &amp; Ceramic Coating %s%s &mdash; CDS" % (
         n, (" " + pc) if pc else "")
     where = ("mobile across %s or at our studio right here" % n) if km == 0 else (
         "mobile in %s or at our Berwick studio, about %d km away" % (n, km))
-    desc = "%s in %s%s. Certified GYEON &amp; ONYX coatings, owner-operated, %s." % (
+    desc = "%s in %s%s. Mobile car detailing, certified GYEON &amp; ONYX coatings and paint correction, owner-operated, %s." % (
         HOOK[arch], n, (" " + pc) if pc else "", where)
 
     lede = fill(pick_one(SP.LEDES, slug, "lede"), r)
     if km == 0:
-        lede = ("Ceramic coating, paint correction and paint protection in Berwick %s &mdash; mobile, at "
+        lede = ("Mobile car detailing, ceramic coating and paint correction in Berwick %s &mdash; at "
                 "your home or workplace, or at the CDS studio right here. Owner-operated, certified "
                 "GYEON and ONYX." % pc)
     intro = fill(pick_one(A["intros"], slug, "intro"), r)
@@ -217,7 +218,7 @@ def suburb_page(slug):
     faqs = [(fill(pick_one(MP.QUESTIONS, slug, "mq"), r), fill(mode_a, r))]
     faqs += [(fill(q, r), fill(a, r)) for q, a in pick(A["faqs"], 3, slug, "faq")]
     steps = pick_one(SP.PROCESS, slug, "proc")
-    svc = pick(SP.SERVICES, 7, slug, "svc")
+    svc = [SP.SERVICES[0]] + pick(SP.SERVICES[1:], 6, slug, "svc")   # mobile detailing always first
     near = neighbours_for(slug)
     lms = LANDMARKS.get(slug, [])[:3]
 
@@ -225,6 +226,7 @@ def suburb_page(slug):
     h_local, h_cond = hs(SP.H_LOCAL, "hl"), hs(SP.H_COND, "hc")
     h_serv, h_proc = hs(SP.H_SERV, "hs"), hs(SP.H_PROC, "hp")
     h_faq, h_near, cta = hs(SP.H_FAQ, "hf"), hs(SP.H_NEAR, "hn"), hs(SP.CTA, "cta")
+    h_mob, mob = hs(SP.H_MOBILE, "hm"), hs(SP.MOBILE_DETAIL, "mob")
 
     stats = ['<span>Postcode <b>%s</b></span>' % pc] if pc else []
     stats += ['<span>Area <b>%s</b></span>' % esc(region),
@@ -258,8 +260,8 @@ def suburb_page(slug):
 
     ld = [
         {"@context": "https://schema.org", "@type": "Service",
-         "serviceType": "Mobile and in-studio ceramic coating, paint correction and paint protection",
-         "name": "Ceramic Coating %s" % n, "url": "%s/%s.html" % (BASE, ps),
+         "serviceType": "Mobile car detailing, ceramic coating, paint correction and paint protection",
+         "name": "Mobile Detailing &amp; Ceramic Coating %s" % n, "url": "%s/%s.html" % (BASE, ps),
          "areaServed": {"@type": "City", "name": n + ((" " + pc) if pc else ""),
                         "containedInPlace": {"@type": "AdministrativeArea", "name": "Victoria, Australia"}},
          "provider": provider()},
@@ -279,7 +281,7 @@ def suburb_page(slug):
   <div class="wrap">
     <nav class="lp-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><i>/</i><a href="service-areas.html">Service Areas</a><i>/</i><a href="service-areas.html#{slugify(region)}">{esc(region)}</a><i>/</i><span>{esc(n)}</span></nav>
     <span class="eyebrow">{PIN}{esc(n)}{(' ' + pc) if pc else ''} &middot; {esc(ZONE_LABEL[zone])}</span>
-    <h1 class="lp-h1">Ceramic Coating <em>{esc(n)}</em></h1>
+    <h1 class="lp-h1">Mobile Detailing &amp; Ceramic Coating <em>{esc(n)}</em></h1>
     <p class="lp-lede">{lede}</p>
     {ACTIONS}
     <div class="sb-stats reveal">{''.join(stats)}</div>
@@ -301,6 +303,15 @@ def suburb_page(slug):
         Boundary and map data &copy; OpenStreetMap contributors.</figcaption>
         {lm_line}
       </figure>
+    </div>
+    <div class="sb-mobile reveal">
+      <div class="sb-mobile__copy">
+        <span class="eyebrow">Mobile detailing</span>
+        <h2 class="h-sec">{h_mob}</h2>
+        <p>{mob}</p>
+        <div class="lp-actions" style="margin-top:22px"><a href="index.html#contact" class="btn btn-primary">Book a mobile detail {ARROW}</a><a href="mobile-deluxe-car-detailing.html" class="btn btn-ghost">Mobile Deluxe Car Detailing</a></div>
+      </div>
+      <img class="sb-mobile__img" src="assets/img/interior.jpeg" alt="Car interior after a CDS deluxe detail" width="1347" height="1167" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -549,10 +560,10 @@ def home_ld(facts):
     return {"@context": "https://schema.org", "@type": "AutomotiveBusiness",
             "@id": BASE + "/#business", "name": "CDS · Overspray Solutions",
             "alternateName": "Car Detailing Solutions",
-            "description": ("Owner-operated ceramic coating, paint correction, paint protection and overspray removal. "
+            "description": ("Owner-operated mobile car detailing, ceramic coating, paint correction and paint protection. "
                             "Mobile across Melbourne's south-east, and from our studio in Berwick."),
             "url": BASE + "/", "telephone": "+61410939700", "email": "info@cardetailingsolutions.com.au",
-            "image": BASE + "/assets/img/logo-cds-ceramic.png", "logo": BASE + "/assets/img/logo-mark.png",
+            "image": BASE + "/assets/img/og-cds.jpg", "logo": BASE + "/assets/img/logo-cds.png",
             "priceRange": "$$",
             "address": {"@type": "PostalAddress", "addressLocality": "Berwick", "addressRegion": "VIC",
                         "postalCode": "3806", "addressCountry": "AU"},
@@ -565,7 +576,7 @@ def home_ld(facts):
                                            "longitude": round(STUDIO[0], 4)},
                            "geoRadius": str(facts["radius"] * 1000)},
             "hasMap": BASE + "/service-areas.html",
-            "knowsAbout": ["Ceramic coating", "Graphene coating", "Paint correction", "Paint protection",
+            "knowsAbout": ["Mobile car detailing", "Truck detailing", "Ceramic coating", "Graphene coating", "Paint correction", "Paint protection",
                            "Overspray removal", "Industrial fallout removal"]}
 
 
@@ -580,11 +591,11 @@ def hub_page(sx, facts):
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/index.html"},
               {"@type": "ListItem", "position": 2, "name": "Service Areas", "item": BASE + "/service-areas.html"}]}]
-    desc = ("Ceramic coating, paint correction and overspray removal across %d suburbs of Melbourne&rsquo;s "
+    desc = ("Mobile car detailing, ceramic coating and paint correction across %d suburbs of Melbourne&rsquo;s "
             "south-east &mdash; mobile, or at our Berwick studio. Search your suburb or find it on the map." % n)
     nav = NAVDRAWER.replace('<a href="service-areas.html">Areas</a>',
                             '<a href="service-areas.html" aria-current="page">Areas</a>', 1)
-    return head("Service Areas | Ceramic Coating Across Melbourne&rsquo;s South-East &mdash; CDS",
+    return head("Service Areas | Mobile Detailing &amp; Ceramic Coating Across Melbourne&rsquo;s South-East &mdash; CDS",
                 desc, "service-areas.html", ld, nav=nav) + f"""
 <header class="lp-hero textured">
   <div class="wrap">

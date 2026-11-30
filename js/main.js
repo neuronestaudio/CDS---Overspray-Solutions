@@ -16,7 +16,7 @@
       splash2.classList.add("done"); // already hidden (return visit) or QA: no animation
     } else {
       try { sessionStorage.setItem("cds_splash_seen", "1"); } catch (e) {} // seen this session
-      setTimeout(function () { splash2.classList.add("done"); }, 3400);
+      setTimeout(function () { splash2.classList.add("done"); }, 3000);
     }
   }
 

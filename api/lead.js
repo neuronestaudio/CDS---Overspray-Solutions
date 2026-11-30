@@ -60,7 +60,6 @@ function alertEmail(body, { name, phone, email, contactId, locationId }) {
     ['Service', str(body.service)],
     ['Vehicle', str(body.vehicle)],
     ['Condition', str(body.condition)],
-    ['Budget', str(body.budget)],
     ['Message', str(body.message)],
     ['Source', [str(body.lead_source), str(body.utm_source)].filter(Boolean).join(' / ')],
     ['Page', str(body.landing_page)]

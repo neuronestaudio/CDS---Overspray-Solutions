@@ -70,7 +70,7 @@
 
 /* ---- area chips */
 .sx__zones{display:flex;flex-wrap:wrap;gap:8px}
-.sx__zone{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:8px 13px 8px 11px;border-radius:999px;
+.sx__zone{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:8px 13px 8px 11px;border-radius:var(--r-btn);
   font-family:"DM Sans",sans-serif;font-size:.84rem;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap;
   background:rgba(255,255,255,.03);border:1px solid var(--line);
   transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
@@ -143,7 +143,7 @@
 .sx__card-meta{margin:0;font-size:.86rem;line-height:1.55;color:var(--muted)}
 .sx__near{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .sx__near span{flex:0 0 100%}
-.sx__near button{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:4px 11px;
+.sx__near button{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:var(--r-btn);padding:4px 11px;
   font-family:"DM Sans",sans-serif;font-size:.78rem;color:var(--muted);cursor:pointer;
   transition:border-color .2s var(--ease),color .2s var(--ease)}
 .sx__near button:hover{border-color:rgba(225,29,42,.6);color:var(--text)}
@@ -202,7 +202,7 @@
 .sx-grid__col h3{font-family:"DM Sans",sans-serif;font-weight:700;font-size:1rem;margin:0 0 12px;color:var(--text)}
 .sx-grid__col h3 span{margin-left:6px;font-size:.72rem;font-weight:600;color:var(--muted-2)}
 .sx-grid__col ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
-.sx-grid__col a{display:inline-block;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);
+.sx-grid__col a{display:inline-block;border-radius:var(--r-btn);border:1px solid var(--line);background:rgba(255,255,255,.03);
   padding:5px 12px;font-size:.84rem;color:var(--muted);text-decoration:none;
   transition:border-color .2s var(--ease),color .2s var(--ease)}
 .sx-grid__col a:hover{border-color:rgba(225,29,42,.6);color:var(--text)}

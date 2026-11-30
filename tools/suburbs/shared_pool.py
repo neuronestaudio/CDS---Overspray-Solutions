@@ -9,14 +9,14 @@ On the Ronin build, rotating these took the worst same-archetype pair from 0.78 
 """
 
 LEDES = [
-    "Ceramic coating, paint correction and paint protection for {suburb} {pc} &mdash; mobile, at "
+    "Mobile car detailing, ceramic coating and paint correction for {suburb} {pc} &mdash; at "
     "your home or workplace, or at our Berwick studio about {km} km away.",
-    "GYEON and ONYX ceramic coatings, machine paint correction and overspray removal for "
+    "GYEON and ONYX ceramic coatings, machine paint correction and mobile car detailing for "
     "{suburb} drivers. We come to you, or you bring the car to our Berwick studio "
     "({km} km from {suburb}).",
-    "Professional paint protection for {suburb} {pc}: decontamination, correction and a "
-    "certified coating, carried out on site in {suburb} or at the CDS studio in Berwick.",
-    "From swirl removal to a multi-year graphene coating, {suburb} cars are looked after two "
+    "Professional paint protection and mobile detailing for {suburb} {pc}: decontamination, "
+    "correction and a certified coating, carried out on site in {suburb} or at the CDS studio in Berwick.",
+    "From a mobile detail to a multi-year graphene coating, {suburb} cars are looked after two "
     "ways: mobile, at your place, or at our Berwick studio roughly {km} km up the road.",
 ]
 
@@ -87,6 +87,7 @@ PROCESS = [
 ]
 
 SERVICES = [
+    ("mobile-deluxe-car-detailing.html", "Mobile car detailing"),   # pinned first on every page
     ("ceramic-coating-melbourne.html", "Ceramic &amp; graphene coating"),
     ("graphene-coating-melbourne.html", "Graphene coating"),
     ("paint-correction-melbourne.html", "Paint correction"),
@@ -97,4 +98,40 @@ SERVICES = [
     ("new-car-paint-protection-melbourne.html", "New car protection"),
     ("ute-4wd-ceramic-coating-melbourne.html", "Ute &amp; 4WD coating"),
     ("ceramic-coating-maintenance.html", "Coating maintenance"),
+]
+
+# Mobile detailing block (Andy, 30 Nov 2026: "add mobile detailing to all suburbs"). One heading
+# and one paragraph per page, both rotated by slug hash like everything else. Cars AND trucks:
+# the booking form offers "Book Your Truck Detail". Packages are Andy's own names, Standard
+# Detail and Full Deluxe. Nothing here states inclusions, prices or call-out terms.
+H_MOBILE = [
+    "Mobile car detailing in {suburb}.",
+    "We also detail cars in {suburb}.",
+    "Mobile detailing in {suburb}: cars and trucks.",
+    "A proper detail, at your place in {suburb}.",
+]
+MOBILE_DETAIL = [
+    "Not every car in {suburb} needs a coating. For a proper clean we offer a "
+    "<a href=\"mobile-deluxe-car-detailing.html\">mobile car detail</a> at your home or workplace: a "
+    "Standard Detail for a regular freshen-up, or the Full Deluxe when the car deserves the lot, inside "
+    "and out. Trucks, vans and work vehicles are detailed on site too.",
+    "CDS is mobile as well as studio-based, so a {suburb} driveway or car park is all we need. Choose a "
+    "Standard Detail or the Full Deluxe, book it for your car or your truck, and the same owner-operator "
+    "standard applies as on a coating job. <a href=\"mobile-deluxe-car-detailing.html\">See what a mobile "
+    "detail involves</a>.",
+    "Mobile detailing in {suburb} works the simple way: you book a time, we come to you, and the car is "
+    "washed, decontaminated and cleaned through inside and out where it stands. "
+    "<a href=\"mobile-deluxe-car-detailing.html\">Standard Detail or Full Deluxe</a>, cars and trucks alike.",
+    "If the paint is already in good shape and just needs looking after, a "
+    "<a href=\"mobile-deluxe-car-detailing.html\">mobile detail</a> in {suburb} is the sensible step: a "
+    "Standard Detail to keep it fresh or the Full Deluxe for a complete inside-and-out reset. It is also "
+    "the right starting point before any coating.",
+    "Detailing comes to {suburb} as well as coatings. Book a Standard Detail when the car needs a good "
+    "clean, or the Full Deluxe for the full inside-and-out treatment, and we do it in your driveway or at "
+    "work. Trucks and work utes are welcome. <a href=\"mobile-deluxe-car-detailing.html\">More on mobile "
+    "detailing</a>.",
+    "A lot of {suburb} customers start with a mobile detail and move to a coating later. The Standard "
+    "Detail and the Full Deluxe are both done at your place, car or truck, and Andy will tell you "
+    "honestly whether the paint would benefit from correction or protection next. "
+    "<a href=\"mobile-deluxe-car-detailing.html\">Mobile detailing explained</a>.",
 ]

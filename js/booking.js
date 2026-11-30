@@ -1,11 +1,11 @@
-/* CDS booking wizard — pill-driven, auto-advancing.
-   Flow: 1 service+how · 2 budget · 3 location (address if mobile / postcode if
-   studio) · 4 vehicle + condition (label flips to "Paint condition" for
-   paint jobs) · 5 details. First-touch attribution -> GTM generate_lead -> GHL.
-   ---------------------------------------------------------------------------
-   SET AFTER THE MEETING:
-   - GTM: replace GTM-XXXXXXX in index.html <head> with the real container ID.
-   - GHL: paste the GoHighLevel inbound webhook URL into CONFIG.GHL_ENDPOINT.
+/* CDS booking wizard — tile-driven, auto-advancing.
+   Flow (Nov 2026, Andy's restructure):
+     1 booking  · Book Your Car Detail / Book Your Truck Detail / Book Your Ceramic Coating
+     2 package  · Standard Detail / Full Deluxe (details) · 5 Year / 10 Year Ceramic Coating (coatings)
+     3 vehicle + condition (label flips to "Paint condition" for coatings)
+     4 details
+   No budget step any more. The lead is posted to /api/lead (GHL upsert + alerts);
+   `service` carries "<booking> - <package>" so nothing downstream had to change.
    --------------------------------------------------------------------------- */
 (function () {
   "use strict";
@@ -20,26 +20,37 @@
   var nextBtn = form.querySelector("[data-wiz-next]");
   var subBtn  = form.querySelector("[data-wiz-submit]");
   var okEl    = document.getElementById("bookOk");
+  var title   = document.querySelector("[data-book-title]");
+  var titleDefault = title ? title.textContent : "";
+  var pkgLegend = form.querySelector("[data-pkg-legend]");
   var cur = 0, advancing = false;
 
   var ATTR = firstTouch();
 
   function checked(name) { return form.querySelector('input[name="' + name + '"]:checked'); }
 
-  // condition label depends on the chosen service
+  // the chosen booking drives the heading, the package list and the condition label
   function syncConditional() {
+    var b = checked("booking");
+    var kind = b ? b.getAttribute("data-kind") : "";
+    if (title) title.textContent = (b && b.getAttribute("data-title")) || titleDefault;
+    if (pkgLegend) pkgLegend.textContent = kind === "ceramic" ? "Which coating?" : "Which package?";
+    form.querySelectorAll(".wiz-tile[data-for]").forEach(function (tile) {
+      var show = !kind || tile.getAttribute("data-for") === kind;
+      tile.hidden = !show;
+      if (!show) {
+        var r = tile.querySelector("input");
+        if (r && r.checked) { r.checked = false; tile.classList.remove("checked"); }
+      }
+    });
     var lbl = form.querySelector("[data-cond-label]");
-    if (lbl) {
-      var s = checked("service");
-      lbl.textContent = (s && s.getAttribute("data-paint") === "1") ? "Paint condition" : "Overall condition";
-    }
+    if (lbl) lbl.textContent = kind === "ceramic" ? "Paint condition" : "Overall condition";
   }
 
   /* Animate the panel between step heights. `transition:height` alone does
      nothing — the height has to be an explicit value on both sides, so we pin
      the outgoing height, swap, measure the incoming one, then release to auto
-     once the transition ends. Without this the panel snaps and the eye loses
-     its place between steps. */
+     once the transition ends. */
   function swapHeight(mutate) {
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || !form.getBoundingClientRect) { mutate(); return; }
@@ -97,12 +108,12 @@
   nextBtn.addEventListener("click", goNext);
   backBtn.addEventListener("click", function () { show(Math.max(cur - 1, 0)); });
 
-  // choice-only steps auto-advance; mobile waits for the address so it doesn't skip it
+  // the two choice-only steps auto-advance a beat after a tap
   function maybeAutoNext() {
     if (advancing || cur >= steps.length - 1) return;
     var ready = false;
-    if (cur === 0) ready = !!checked("service");     // service
-    else if (cur === 1) ready = !!checked("budget"); // budget
+    if (cur === 0) ready = !!checked("booking");
+    else if (cur === 1) ready = !!checked("package");
     if (!ready) return;
     advancing = true;
     setTimeout(function () { advancing = false; if (validStep(cur)) show(cur + 1); }, 340);
@@ -126,6 +137,10 @@
 
     var data = { lead_source: "website_booking", form_name: "booking", currency: "AUD" };
     new FormData(form).forEach(function (v, k) { data[k] = v; });
+    // one readable service string for GHL + the alert email, plus the parts on their own
+    data.type_of_service = data.booking || "";
+    data.service_option = data.package || "";
+    data.service = [data.booking, data.package].filter(Boolean).join(" - ");
     // single phone field (country code + mobile) so GHL can match/create the contact cleanly
     if (data.mobile) {
       var cc = (data.country_code || "").replace(/[^\d+]/g, "");
