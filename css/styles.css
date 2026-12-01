@@ -984,6 +984,14 @@ html.splash-off .splash2{display:none}   /* return visit within the session: no 
 .cds-l-sheen{opacity:0;-webkit-mask:url("../assets/img/logo-cds.png") center/contain no-repeat;mask:url("../assets/img/logo-cds.png") center/contain no-repeat;
   background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.25) 46%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.25) 54%,transparent 60%);
   background-size:260% 100%;background-position:175% 0;mix-blend-mode:screen}
+/* the hero film comes back behind the mark under a 60% shade, so the reveal lands on the picture the page opened on */
+.cds-film{position:absolute;inset:0;z-index:0;opacity:0;overflow:hidden;transform-origin:50% 60%;will-change:opacity,transform}
+.cds-film__vid{width:100%;height:100%;object-fit:cover;object-position:center 56%;display:block;background:#08080a}
+.cds-film::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,6,9,.92) 0%,rgba(6,6,9,.6) 28%,rgba(6,6,9,.58) 62%,rgba(6,6,9,.72) 100%)}
+/* the outline is drawn left to right; this is the bright head of the pen, masked to the outline itself (main.js moves it with the clip edge) */
+.cds-l-draw{opacity:0;-webkit-mask:url("../assets/img/splash-outline.png") center/contain no-repeat;mask:url("../assets/img/splash-outline.png") center/contain no-repeat;
+  background:linear-gradient(90deg,transparent 40%,rgba(255,130,140,.55) 47.5%,#fff 50%,rgba(255,130,140,.55) 52.5%,transparent 60%);
+  background-size:300% 100%;background-position:75% 0;mix-blend-mode:screen;filter:blur(.4px)}
 .cds-rule{margin-top:clamp(14px,2vw,26px);width:clamp(160px,60%,380px);height:3px;border-radius:3px;transform:scaleX(0);transform-origin:center;
   background:linear-gradient(90deg,transparent,var(--accent) 16%,var(--accent) 84%,transparent);box-shadow:0 0 22px rgba(225,29,42,.5)}
 .cds-para-sub{margin-top:clamp(13px,2.2vw,20px);text-align:center;font-family:"DM Sans";text-transform:uppercase;letter-spacing:.34em;
@@ -1031,7 +1039,8 @@ html.splash-off .splash2{display:none}   /* return visit within the session: no 
 .cds-scrub.is-static .cds-stage{position:relative;height:auto;min-height:clamp(360px,60vh,560px);padding:clamp(48px,8vh,96px) 0}
 .cds-scrub.is-static .cds-l-outline,.cds-scrub.is-static .cds-l-red,.cds-scrub.is-static .cds-l-word,.cds-scrub.is-static .cds-para-sub{opacity:1}
 .cds-scrub.is-static .cds-rule{transform:none}
-.cds-scrub.is-static .cds-swirls,.cds-scrub.is-static .cds-hint,.cds-scrub.is-static .cds-pad{display:none}
+.cds-scrub.is-static .cds-swirls,.cds-scrub.is-static .cds-hint,.cds-scrub.is-static .cds-pad,.cds-scrub.is-static .cds-l-draw{display:none}
+.cds-scrub.is-static .cds-film{opacity:1}
 @media(max-width:600px){
   .cds-scrub{height:280vh}
   .cds-stack{width:min(86vw,440px)}

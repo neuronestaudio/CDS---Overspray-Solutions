@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=91">
+<link rel="stylesheet" href="css/styles.css?v=92">
 <meta property="og:title" content="CDS - Mobile Car Detailing, Ceramic Coatings &amp; Paint Correction, Melbourne">
 <meta property="og:description" content="Mobile car detailing, ceramic coatings and paint correction. We come to you, or you bring the car to our Berwick studio.">
 <meta property="og:type" content="website">
@@ -209,11 +209,15 @@ if(_p.get('qa')!=='1'&&sessionStorage.getItem('cds_splash_seen'))document.docume
 
 <!-- ============ CDS BRAND SCRUB ============ -->
 <!-- Pinned stage, keyframed by scroll progress (main.js, Web Animations paused + currentTime):
-     swirl-marked paint, the CDS outline pops, the red fills in, the strapline follows, then a polisher
+     swirl-marked paint; the cards blur away while the hero film returns under a 60% shade, the CDS outline is DRAWN
+     left to right over them, the red fills it from the bottom, the strapline wipes in, then a polisher
      pass wipes the paint clean and a chrome sweep crosses the mark. ?scrub=0.55 pins a progress for QA. -->
 <section class="cds-scrub" id="brand" data-scrub aria-label="Car Detailing Solutions">
   <div class="cds-stage">
     <div class="cds-paint" aria-hidden="true"></div>
+    <div class="cds-film" data-k="film" aria-hidden="true"><video class="cds-film__vid" muted loop playsinline preload="none"
+      data-src="assets/video/hero-cds.mp4" data-poster="assets/video/hero-cds-poster.jpg"
+      data-src-sm="assets/video/hero-cds-m.mp4" data-poster-sm="assets/video/hero-cds-m-poster.jpg"></video></div>
     <div class="cds-swirls" aria-hidden="true" data-k="swirls"></div>
     <span class="cds-pad" aria-hidden="true" data-k="pad"></span>
     <div class="cds-steps" data-k="steps">
@@ -232,6 +236,7 @@ if(_p.get('qa')!=='1'&&sessionStorage.getItem('cds_splash_seen'))document.docume
     <div class="cds-lockup">
       <span class="cds-stack">
         <img class="cds-l cds-l-outline" data-k="outline" src="assets/img/splash-outline.png" alt="" width="884" height="379" loading="lazy">
+        <span class="cds-l cds-l-draw" data-k="draw" aria-hidden="true"></span>
         <img class="cds-l cds-l-red" data-k="red" src="assets/img/splash-red.png" alt="" width="884" height="379" loading="lazy">
         <img class="cds-l cds-l-word" data-k="word" src="assets/img/splash-word.png" alt="CDS - Car Detailing Solutions" width="884" height="379" loading="lazy">
         <span class="cds-l cds-l-sheen" data-k="sheen" aria-hidden="true"></span>
@@ -1127,7 +1132,7 @@ if(_p.get('qa')!=='1'&&sessionStorage.getItem('cds_splash_seen'))document.docume
   <button class="lb-btn lb-next" id="lbNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
 </div>
 
-<script src="js/main.js?v=56"></script>
+<script src="js/main.js?v=57"></script>
 <script src="js/booking.js?v=32"></script>
 <script src="js/ospx.js?v=3"></script>
 <script src="js/why-gallery.js?v=2"></script>

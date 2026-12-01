@@ -280,11 +280,31 @@
     if (!sec) return;
     var stage = sec.querySelector(".cds-stage");
     var k = function (n) { return sec.querySelector('[data-k="' + n + '"]'); };
-    var els = { swirls: k("swirls"), pad: k("pad"), outline: k("outline"), red: k("red"), word: k("word"),
+    var els = { film: k("film"), swirls: k("swirls"), pad: k("pad"), outline: k("outline"), draw: k("draw"), red: k("red"), word: k("word"),
                 sheen: k("sheen"), rule: k("rule"), sub: k("sub"), hint: k("hint"),
                 steps: k("steps"), line: k("line"), step1: k("step1"), step2: k("step2"), step3: k("step3"), step4: k("step4") };
+    var pin = (function () { var m = /[?&]scrub=([\d.]+)/.exec(location.search); return m ? Math.max(0, Math.min(1, parseFloat(m[1]))) : null; })();
+    // The hero film returns behind the mark: same files as the hero (already cached), poster at once, src only when the stage is near.
+    var vid = els.film && els.film.querySelector("video"), filmLoaded = false;
+    if (vid) {
+      var sm = matchMedia("(orientation:portrait)").matches ? "-sm" : "";
+      vid.poster = vid.getAttribute("data-poster" + sm);
+      vid.setAttribute("data-pick", vid.getAttribute("data-src" + sm));
+    }
+    function playFilm() { if (!vid) return; var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+    function loadFilm() {
+      if (!vid || filmLoaded) return;
+      filmLoaded = true; vid.src = vid.getAttribute("data-pick"); vid.load(); playFilm();
+    }
     if (reduceMotion || !(els.red && els.red.animate)) { sec.classList.add("is-static"); return; }
-    var E = "cubic-bezier(.16,1,.3,1)", POP = "cubic-bezier(.34,1.56,.64,1)", IO = "cubic-bezier(.4,0,.2,1)";
+    if (vid && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { loadFilm(); playFilm(); } else if (filmLoaded) vid.pause(); });
+      }, { rootMargin: "60% 0px" }).observe(sec);
+    }
+    if (pin !== null) loadFilm();
+    var E = "cubic-bezier(.16,1,.3,1)", IO = "cubic-bezier(.4,0,.2,1)";
+    var SHADOW = " drop-shadow(0 18px 46px rgba(0,0,0,.6))";
     var DUR = 1000, anims = [];
     function add(el, frames) {
       if (!el) return;
@@ -302,30 +322,40 @@
         add(st, [{ opacity: 0, transform: "translateY(40px)" }, { opacity: 0, transform: "translateY(40px)", offset: s0, easing: E },
                  { opacity: 1, transform: "none", offset: s1 }, { opacity: 1, transform: "none" }]);
       });
-      // Act 2 (.40 - .58): the red CDS mark overlays the cards; the cards soften and fade away under it
+      // Act 2 (.38 - .64): the cards soften and fade while the hero film comes back under its shade; the CDS outline is drawn
+      // left to right over the blurred cards (a bright pen head rides the edge), then the red fills the outline from the bottom
+      add(els.film,    [{ opacity: 0, transform: "scale(1.14)" }, { opacity: 0, transform: "scale(1.14)", offset: .38, easing: IO },
+                        { opacity: 1, transform: "scale(1.09)", offset: .56, easing: "linear" }, { opacity: 1, transform: "scale(1)" }]);
       add(els.steps,   [{ opacity: 1, transform: "none", filter: "blur(0px)" }, { opacity: 1, transform: "none", filter: "blur(0px)", offset: .4, easing: IO },
-                        { opacity: .28, transform: "scale(.985)", filter: "blur(5px)", offset: .5 },
-                        { opacity: 0, transform: "translateY(-18px) scale(.97)", filter: "blur(10px)", offset: .58 },
+                        { opacity: .3, transform: "scale(.985)", filter: "blur(5px)", offset: .49 },
+                        { opacity: 0, transform: "translateY(-18px) scale(.97)", filter: "blur(10px)", offset: .56 },
                         { opacity: 0, transform: "translateY(-18px) scale(.97)", filter: "blur(10px)" }]);
-      add(els.outline, [{ opacity: 0, transform: "translateY(30px) scale(.86)" }, { opacity: 0, transform: "translateY(30px) scale(.86)", offset: .4, easing: POP },
-                        { opacity: 1, transform: "none", offset: .5 }, { opacity: 1, transform: "none" }]);
-      add(els.red,     [{ opacity: 0, transform: "translateY(30px) scale(.86)", filter: "brightness(2)" }, { opacity: 0, transform: "translateY(30px) scale(.86)", filter: "brightness(2)", offset: .4, easing: POP },
-                        { opacity: 1, transform: "none", filter: "brightness(1.6)", offset: .5 }, { opacity: 1, transform: "none", filter: "brightness(1)", offset: .58 },
-                        { opacity: 1, transform: "none", filter: "brightness(1)" }]);
-      // Act 3 (.58 - 1): Car Detailing Solutions comes out, rule and sub, the polish sweep wipes the paint clean, sheen
-      add(els.word,    [{ opacity: 0, transform: "translateY(22px)" }, { opacity: 0, transform: "translateY(22px)", offset: .58, easing: E },
-                        { opacity: 1, transform: "none", offset: .68 }, { opacity: 1, transform: "none" }]);
-      add(els.rule,    [{ transform: "scaleX(0)" }, { transform: "scaleX(0)", offset: .66, easing: E }, { transform: "scaleX(1)", offset: .74 }, { transform: "scaleX(1)" }]);
-      add(els.sub,     [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 0, transform: "translateY(10px)", offset: .7, easing: E },
-                        { opacity: 1, transform: "none", offset: .78 }, { opacity: 1, transform: "none" }]);
-      add(els.swirls,  [{ clipPath: "inset(0 0 0 0%)" }, { clipPath: "inset(0 0 0 0%)", offset: .64, easing: IO }, { clipPath: "inset(0 0 0 100%)", offset: .94 }, { clipPath: "inset(0 0 0 100%)" }]);
-      add(els.pad,     [{ opacity: 0, transform: "translateX(-100%)" }, { opacity: 0, transform: "translateX(-100%)", offset: .62 },
-                        { opacity: 1, transform: "translateX(-55%)", offset: .65, easing: IO }, { opacity: 1, transform: "translateX(" + w + "px)", offset: .94 },
+      add(els.outline, [{ opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 0, clipPath: "inset(0 100% 0 0)", offset: .4 },
+                        { opacity: 1, clipPath: "inset(0 100% 0 0)", offset: .405, easing: IO }, { opacity: 1, clipPath: "inset(0 0% 0 0)", offset: .54 },
+                        { opacity: 1, clipPath: "inset(0 0% 0 0)" }]);
+      // pen head: background-position 75% puts the bright line at the left edge, 25% at the right edge (300% background-size)
+      add(els.draw,    [{ opacity: 0, backgroundPosition: "75% 0" }, { opacity: 0, backgroundPosition: "75% 0", offset: .4 },
+                        { opacity: 1, backgroundPosition: "75% 0", offset: .405, easing: IO }, { opacity: 1, backgroundPosition: "25% 0", offset: .54 },
+                        { opacity: 0, backgroundPosition: "20% 0", offset: .57 }, { opacity: 0, backgroundPosition: "20% 0" }]);
+      add(els.red,     [{ opacity: 0, clipPath: "inset(100% 0 0 0)", filter: "brightness(2)" + SHADOW }, { opacity: 0, clipPath: "inset(100% 0 0 0)", filter: "brightness(2)" + SHADOW, offset: .5 },
+                        { opacity: 1, clipPath: "inset(100% 0 0 0)", filter: "brightness(2)" + SHADOW, offset: .505, easing: E },
+                        { opacity: 1, clipPath: "inset(0% 0 0 0)", filter: "brightness(1.7)" + SHADOW, offset: .64, easing: IO },
+                        { opacity: 1, clipPath: "inset(0% 0 0 0)", filter: "brightness(1)" + SHADOW, offset: .72 },
+                        { opacity: 1, clipPath: "inset(0% 0 0 0)", filter: "brightness(1)" + SHADOW }]);
+      // Act 3 (.64 - 1): Car Detailing Solutions wipes in under the mark, rule and sub, the polisher pass clears the swirl marks, sheen
+      add(els.word,    [{ opacity: 0, clipPath: "inset(0 100% 0 0)", transform: "translateY(14px)" }, { opacity: 0, clipPath: "inset(0 100% 0 0)", transform: "translateY(14px)", offset: .64 },
+                        { opacity: 1, clipPath: "inset(0 100% 0 0)", transform: "translateY(14px)", offset: .645, easing: E },
+                        { opacity: 1, clipPath: "inset(0 0% 0 0)", transform: "none", offset: .75 }, { opacity: 1, clipPath: "inset(0 0% 0 0)", transform: "none" }]);
+      add(els.rule,    [{ transform: "scaleX(0)" }, { transform: "scaleX(0)", offset: .72, easing: E }, { transform: "scaleX(1)", offset: .8 }, { transform: "scaleX(1)" }]);
+      add(els.sub,     [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 0, transform: "translateY(10px)", offset: .76, easing: E },
+                        { opacity: 1, transform: "none", offset: .84 }, { opacity: 1, transform: "none" }]);
+      add(els.swirls,  [{ clipPath: "inset(0 0 0 0%)" }, { clipPath: "inset(0 0 0 0%)", offset: .66, easing: IO }, { clipPath: "inset(0 0 0 100%)", offset: .94 }, { clipPath: "inset(0 0 0 100%)" }]);
+      add(els.pad,     [{ opacity: 0, transform: "translateX(-100%)" }, { opacity: 0, transform: "translateX(-100%)", offset: .64 },
+                        { opacity: 1, transform: "translateX(-55%)", offset: .67, easing: IO }, { opacity: 1, transform: "translateX(" + w + "px)", offset: .94 },
                         { opacity: 0, transform: "translateX(" + (w + 60) + "px)", offset: .97 }, { opacity: 0, transform: "translateX(" + (w + 60) + "px)" }]);
       add(els.sheen,   [{ opacity: 0, backgroundPosition: "175% 0" }, { opacity: 0, backgroundPosition: "175% 0", offset: .93 }, { opacity: 1, backgroundPosition: "175% 0", offset: .945 },
                         { opacity: 1, backgroundPosition: "-75% 0", offset: .995 }, { opacity: 0, backgroundPosition: "-75% 0" }]);
     }
-    var pin = (function () { var m = /[?&]scrub=([\d.]+)/.exec(location.search); return m ? Math.max(0, Math.min(1, parseFloat(m[1]))) : null; })();
     function progress() {
       // 0 when the stage top is 70% down the viewport (still sliding in), 1 at the end of the pin:
       // the first cards rise while the stage is arriving, so there is never an empty screen
