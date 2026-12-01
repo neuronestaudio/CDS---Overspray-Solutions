@@ -1913,6 +1913,7 @@ html:not(.splash-off) .vhero{--splash:3s}            /* first landing: wait for 
 .vhero-kick{margin:clamp(18px,2.4vw,30px) 0 0;font-family:"DM Sans",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.2em;
   font-size:clamp(.64rem,1vw,.8rem);color:#e3e5ea;text-shadow:0 1px 14px rgba(0,0,0,.6)}
 .vhero-kick b{color:var(--accent);font-weight:700}
+.vhero-kick span{white-space:nowrap}
 .vhero-tag{margin:clamp(10px,1.4vw,16px) auto 0;max-width:50ch;font-family:"DM Sans",sans-serif;font-weight:400;
   font-size:clamp(.95rem,1.2vw,1.1rem);line-height:1.55;color:#c9ccd4;text-shadow:0 1px 16px rgba(0,0,0,.5);text-wrap:balance}
 .vhero .hero-actions{margin-top:clamp(22px,2.8vw,34px);justify-content:center}
@@ -1978,7 +1979,7 @@ html:not(.splash-off) .vhero{--splash:3s}            /* first landing: wait for 
 .wiz-magnet{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:var(--r-btn);
   border:1px solid rgba(225,29,42,.45);background:var(--accent-soft);font-family:"DM Sans",sans-serif;font-size:.86rem;color:#d7d9df;line-height:1.3}
 .wiz-magnet b{color:#fff;font-weight:700}
-.wiz-tile__tag{position:absolute;top:10px;right:10px;z-index:2;font-family:"DM Sans",sans-serif;font-weight:700;font-size:.62rem;letter-spacing:.1em;
+.wiz-tile span.wiz-tile__tag{position:absolute;top:10px;right:10px;left:auto;width:auto;display:inline-block;z-index:2;font-family:"DM Sans",sans-serif;font-weight:700;font-size:.62rem;letter-spacing:.1em;line-height:1;
   text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#ff3446,var(--accent));padding:5px 8px;border-radius:6px;box-shadow:0 6px 16px -6px rgba(225,29,42,.7)}
 /* booking: three booking tiles side by side, packages filtered by the booking type */
 .wiz-tiles--3{grid-template-columns:repeat(3,1fr)}
