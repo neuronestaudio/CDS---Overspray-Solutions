@@ -369,6 +369,17 @@
     build(); apply();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", function () { build(); apply(); });
+    // the four stage loops: load when the stage is within a screen, play while it is near, pause otherwise
+    var vids = Array.prototype.slice.call(sec.querySelectorAll(".cds-step__vid"));
+    if (vids.length && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        var near = es[0].isIntersecting;
+        vids.forEach(function (v) {
+          if (near && !v.getAttribute("src")) { v.src = v.getAttribute("data-src"); v.load(); }
+          if (near) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else { v.pause(); }
+        });
+      }, { rootMargin: "100% 0px 100% 0px", threshold: 0 }).observe(sec);
+    }
   })();
 
   /* ---------- Reviews carousel ---------- */

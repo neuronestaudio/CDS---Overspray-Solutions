@@ -1011,7 +1011,7 @@ html.splash-off .splash2{display:none}   /* return visit within the session: no 
   -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 26px 50px -30px rgba(0,0,0,.95);will-change:opacity,transform}
 .cds-step__fig{position:relative;margin:0;width:100%;height:min(34vh,300px);border-radius:10px;overflow:hidden;background:#0a0a0d}
-.cds-step__fig img{width:100%;height:100%;object-fit:cover;display:block}
+.cds-step__fig img,.cds-step__fig video{width:100%;height:100%;object-fit:cover;display:block;background:#0a0a0d}
 .cds-step__fig::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.38),transparent 42%,transparent 72%,rgba(0,0,0,.3))}
 .cds-step__fig b{position:absolute;left:12px;top:8px;z-index:1;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:1;font-size:clamp(1.9rem,3.2vw,2.8rem);
   background:linear-gradient(180deg,#fff 0%,#9aa0aa 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
@@ -1988,8 +1988,9 @@ html:not(.splash-off) .vhero{--splash:3s}            /* first landing: wait for 
   .vhero-logo-wrap{width:clamp(220px,64vw,300px)}
   .vhero-title{font-size:clamp(2.1rem,9.2vw,2.9rem)}
   .vhero-kick{letter-spacing:.14em}
-  .vhero .hero-actions{flex-direction:column;align-items:stretch;max-width:360px;margin-inline:auto}
-  .vhero .hero-actions .btn-lg{--pad:18px 30px;font-size:1.12rem}
+  .vhero .hero-actions{flex-direction:row;flex-wrap:nowrap;justify-content:center;gap:10px;max-width:400px;margin-inline:auto}
+  .vhero .hero-actions .btn-lg{--pad:15px 12px;font-size:1rem;flex:1 1 0;min-width:0;white-space:nowrap;justify-content:center}
+  .vhero .hero-actions .btn svg{width:18px;height:18px}
   .vhero-ghost{width:120vw;top:44%}
   .brand-mark{height:42px}
   .hero-brandbar-in{gap:14px 26px}
@@ -2072,24 +2073,33 @@ html:not(.splash-off) .vhero{--splash:3s}            /* first landing: wait for 
 /* ---- The collection: framed album under the gallery strip (1 Dec 2026) ---- */
 .album-sec{padding-top:clamp(40px,6vw,80px)}
 .album{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:clamp(14px,1.8vw,22px)}
-.album-card{margin:0;position:relative;border-radius:14px;padding:10px 10px 0;border:1px solid transparent;
-  background:linear-gradient(#121318,#0d0e12) padding-box,linear-gradient(135deg,#f4f5f8 0%,#9aa0aa 28%,#e9ebf0 50%,#6f747d 72%,#eef0f4 100%) border-box;
-  box-shadow:0 30px 60px -34px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08);
-  transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.album-card{margin:0;position:relative;isolation:isolate;overflow:hidden;border-radius:16px;padding:10px 10px 0;border:1px solid rgba(255,255,255,.16);
+  background:linear-gradient(135deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.05) 48%,rgba(255,255,255,.09) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05),0 30px 60px -34px rgba(0,0,0,.95);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease)}
+/* liquid highlight: a soft blob drifting across the glass */
+.album-card::before{content:"";position:absolute;inset:-40%;z-index:-1;pointer-events:none;opacity:.55;
+  background:radial-gradient(28% 24% at 30% 30%,rgba(255,255,255,.22),transparent 70%),radial-gradient(22% 20% at 70% 72%,rgba(225,29,42,.14),transparent 70%);
+  animation:albumLiquid 14s ease-in-out infinite alternate}
+.album-card:nth-child(3n+2)::before{animation-delay:-5s}.album-card:nth-child(3n+3)::before{animation-delay:-9s}
+@keyframes albumLiquid{from{transform:translate(-6%,-4%) rotate(0deg)}to{transform:translate(6%,5%) rotate(8deg)}}
+.album-card:hover{border-color:rgba(255,255,255,.3)}
+@media(prefers-reduced-motion:reduce){.album-card::before{animation:none}}
 .album-card--wide{grid-column:span 2}
-.album-frame{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);background:#0a0a0d}
+.album-frame{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 10px 24px -14px rgba(0,0,0,.9);background:#0a0a0d}
 .album-card--wide .album-frame{aspect-ratio:8/3}
 .album-frame img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.01);transition:transform .9s var(--ease)}
 .album-glass{position:absolute;inset:0;pointer-events:none;overflow:hidden;background:linear-gradient(115deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.03) 30%,transparent 55%)}
 .album-glass::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-45%;width:26%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.26),transparent);transform:skewX(-18deg);transition:left 1s var(--ease)}
 .album-card:hover .album-glass::after{left:125%}
-.album-card:hover{transform:translateY(-5px);box-shadow:0 42px 70px -34px rgba(0,0,0,1),0 0 0 1px rgba(225,29,42,.16),inset 0 1px 0 rgba(255,255,255,.12)}
+.album-card:hover{transform:translateY(-5px);box-shadow:0 42px 70px -34px rgba(0,0,0,1),0 0 0 1px rgba(225,29,42,.18),inset 0 1px 0 rgba(255,255,255,.28)}
 .album-card:hover .album-frame img{transform:scale(1.05)}
 .album-plaque{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;row-gap:3px;padding:12px 6px 14px}
 .album-name{font-family:"DM Sans",sans-serif;font-weight:700;font-size:.98rem;color:#fff;letter-spacing:-.005em;line-height:1.2}
 .album-name b{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:1.3rem;letter-spacing:.06em;color:#ff5b66;margin-right:7px;vertical-align:-1px}
-.album-meta{grid-column:1;font-family:"DM Sans",sans-serif;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2)}
-.album-no{grid-column:2;grid-row:1 / span 2;font-family:"Bebas Neue",Impact,sans-serif;font-size:.95rem;letter-spacing:.12em;color:var(--muted-2);padding:4px 8px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+.album-meta{grid-column:1;font-family:"DM Sans",sans-serif;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#a9acb6}
+.album-no{grid-column:2;grid-row:1 / span 2;font-family:"Bebas Neue",Impact,sans-serif;font-size:.95rem;letter-spacing:.12em;color:#d7d9df;padding:4px 8px;border:1px solid rgba(255,255,255,.18);border-radius:6px;white-space:nowrap;background:rgba(255,255,255,.06)}
 @media(max-width:1000px){.album{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.album{grid-template-columns:repeat(2,1fr);gap:12px}.album-card{padding:7px 7px 0}.album-plaque{padding:10px 4px 12px}.album-name{font-size:.86rem}.album-name b{font-size:1.1rem}.album-no{display:none}.album-card--wide .album-frame{aspect-ratio:2/1}}
 @media(prefers-reduced-motion:reduce){.album-card,.album-frame img,.album-glass::after{transition:none}}
