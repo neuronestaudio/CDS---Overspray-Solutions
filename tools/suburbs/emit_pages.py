@@ -20,7 +20,7 @@ import mode_pool as MP
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 BASE = "https://cardetailingsolutions.com.au"  # the live domain since 18 Sep 2026; never the vercel.app host
-CSSV = "89"
+CSSV = "90"
 MAPJSV = "4"
 ZONE_COLOUR = {"casey": "#e5484d", "south": "#e8a33d", "east": "#9b7bea",
                "hills": "#3fb67a", "north": "#4aa3d8", "bay": "#22b8c9",
@@ -318,7 +318,7 @@ def suburb_page(slug):
         <p>{mob}</p>
         <div class="lp-actions" style="margin-top:22px"><a href="index.html#contact" class="btn btn-primary">Book a mobile detail {ARROW}</a><a href="car-detailing-melbourne.html" class="btn btn-ghost">Car detailing packages</a></div>
       </div>
-      <img class="sb-mobile__img" src="assets/img/interior.jpeg" alt="Car interior after a CDS deluxe detail" width="1347" height="1167" loading="lazy" decoding="async">
+      <img class="sb-mobile__img" src="assets/img/interior-macan.jpg" alt="Porsche Macan interior after a CDS detail" width="1600" height="1200" loading="lazy" decoding="async">
     </div>
   </div>
 </section>

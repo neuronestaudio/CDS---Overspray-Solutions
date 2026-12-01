@@ -976,7 +976,7 @@ html.splash-off .splash2{display:none}   /* return visit within the session: no 
 .cds-stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:
   radial-gradient(120% 100% at 50% 50%,rgba(8,8,10,0) 0%,rgba(8,8,10,.5) 62%,rgba(8,8,10,.95) 100%),
   linear-gradient(180deg,rgba(8,8,10,.9) 0%,rgba(8,8,10,0) 20%,rgba(8,8,10,0) 80%,rgba(8,8,10,.95) 100%)}
-.cds-lockup{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;padding:0 22px;width:100%}
+.cds-lockup{position:relative;z-index:6;display:flex;flex-direction:column;align-items:center;padding:0 22px;width:100%;pointer-events:none}
 .cds-stack{position:relative;display:block;width:clamp(280px,46vw,640px);aspect-ratio:884/379}
 .cds-l{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform,opacity}
 .cds-l-outline,.cds-l-red,.cds-l-word{opacity:0}
@@ -992,7 +992,7 @@ html.splash-off .splash2{display:none}   /* return visit within the session: no 
   text-transform:uppercase;color:var(--muted-2);white-space:nowrap}
 /* act 1 of the brand stage: the four coating stages as glass cards on the scratched paint */
 .cds-steps{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
-  gap:clamp(12px,2.2vh,22px);padding:calc(74px + 2.5vh) var(--gutter) 40px;will-change:opacity,transform;pointer-events:none}
+  gap:clamp(12px,2.2vh,22px);padding:calc(74px + 2.5vh) var(--gutter) 40px;will-change:opacity,transform,filter;pointer-events:none}
 .cds-steps__head{text-align:center}
 .cds-steps__head .h-sec{font-size:clamp(1.5rem,3vw,2.5rem);margin-top:10px}
 .cds-steps__line{width:min(1080px,100%);height:2px;border-radius:2px;transform:scaleX(0);transform-origin:center;

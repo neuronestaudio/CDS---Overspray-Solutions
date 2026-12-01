@@ -294,32 +294,35 @@
     function build() {
       anims.forEach(function (a) { a.cancel(); }); anims = [];
       var w = stage.clientWidth || window.innerWidth;
-      // Act 1 (0 - .5): the four coating stages rise in on the scratched paint as the stage arrives, then clear
+      // Act 1 (0 - .22, while the stage is still arriving): heading, line, all four cards up before the pin
       add(els.hint,    [{ opacity: 1 }, { opacity: 1, offset: .02 }, { opacity: 0, offset: .06 }, { opacity: 0 }]);
-      add(els.line,    [{ transform: "scaleX(0)" }, { transform: "scaleX(0)", offset: .02, easing: IO }, { transform: "scaleX(1)", offset: .3 }, { transform: "scaleX(1)" }]);
+      add(els.line,    [{ transform: "scaleX(0)" }, { transform: "scaleX(0)", offset: .01, easing: IO }, { transform: "scaleX(1)", offset: .2 }, { transform: "scaleX(1)" }]);
       [els.step1, els.step2, els.step3, els.step4].forEach(function (st, i) {
-        var s0 = .03 + i * .08, s1 = s0 + .08;
+        var s0 = .02 + i * .045, s1 = s0 + .06;
         add(st, [{ opacity: 0, transform: "translateY(40px)" }, { opacity: 0, transform: "translateY(40px)", offset: s0, easing: E },
                  { opacity: 1, transform: "none", offset: s1 }, { opacity: 1, transform: "none" }]);
       });
-      add(els.steps,   [{ opacity: 1, transform: "none" }, { opacity: 1, transform: "none", offset: .44, easing: IO },
-                        { opacity: 0, transform: "translateY(-26px) scale(.97)", offset: .52 }, { opacity: 0, transform: "translateY(-26px) scale(.97)" }]);
-      // Act 2 (.52 - 1): the mark pops, the red fills, the strapline follows, the paint is wiped clean
-      add(els.outline, [{ opacity: 0, transform: "translateY(46px) scale(.82)" }, { opacity: 0, transform: "translateY(46px) scale(.82)", offset: .52, easing: POP },
-                        { opacity: 1, transform: "none", offset: .64 }, { opacity: 1, transform: "none" }]);
-      add(els.red,     [{ opacity: 0, transform: "scale(.94)", filter: "brightness(2.2)" }, { opacity: 0, transform: "scale(.94)", filter: "brightness(2.2)", offset: .6, easing: E },
-                        { opacity: 1, transform: "none", filter: "brightness(1.7)", offset: .69 }, { opacity: 1, transform: "none", filter: "brightness(1)", offset: .77 },
+      // Act 2 (.40 - .58): the red CDS mark overlays the cards; the cards soften and fade away under it
+      add(els.steps,   [{ opacity: 1, transform: "none", filter: "blur(0px)" }, { opacity: 1, transform: "none", filter: "blur(0px)", offset: .4, easing: IO },
+                        { opacity: .28, transform: "scale(.985)", filter: "blur(5px)", offset: .5 },
+                        { opacity: 0, transform: "translateY(-18px) scale(.97)", filter: "blur(10px)", offset: .58 },
+                        { opacity: 0, transform: "translateY(-18px) scale(.97)", filter: "blur(10px)" }]);
+      add(els.outline, [{ opacity: 0, transform: "translateY(30px) scale(.86)" }, { opacity: 0, transform: "translateY(30px) scale(.86)", offset: .4, easing: POP },
+                        { opacity: 1, transform: "none", offset: .5 }, { opacity: 1, transform: "none" }]);
+      add(els.red,     [{ opacity: 0, transform: "translateY(30px) scale(.86)", filter: "brightness(2)" }, { opacity: 0, transform: "translateY(30px) scale(.86)", filter: "brightness(2)", offset: .4, easing: POP },
+                        { opacity: 1, transform: "none", filter: "brightness(1.6)", offset: .5 }, { opacity: 1, transform: "none", filter: "brightness(1)", offset: .58 },
                         { opacity: 1, transform: "none", filter: "brightness(1)" }]);
-      add(els.word,    [{ opacity: 0, transform: "translateY(22px)" }, { opacity: 0, transform: "translateY(22px)", offset: .73, easing: E },
-                        { opacity: 1, transform: "none", offset: .83 }, { opacity: 1, transform: "none" }]);
-      add(els.rule,    [{ transform: "scaleX(0)" }, { transform: "scaleX(0)", offset: .8, easing: E }, { transform: "scaleX(1)", offset: .88 }, { transform: "scaleX(1)" }]);
-      add(els.sub,     [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 0, transform: "translateY(10px)", offset: .84, easing: E },
-                        { opacity: 1, transform: "none", offset: .92 }, { opacity: 1, transform: "none" }]);
-      add(els.swirls,  [{ clipPath: "inset(0 0 0 0%)" }, { clipPath: "inset(0 0 0 0%)", offset: .56, easing: IO }, { clipPath: "inset(0 0 0 100%)", offset: .92 }, { clipPath: "inset(0 0 0 100%)" }]);
-      add(els.pad,     [{ opacity: 0, transform: "translateX(-100%)" }, { opacity: 0, transform: "translateX(-100%)", offset: .54 },
-                        { opacity: 1, transform: "translateX(-55%)", offset: .57, easing: IO }, { opacity: 1, transform: "translateX(" + w + "px)", offset: .92 },
-                        { opacity: 0, transform: "translateX(" + (w + 60) + "px)", offset: .95 }, { opacity: 0, transform: "translateX(" + (w + 60) + "px)" }]);
-      add(els.sheen,   [{ opacity: 0, backgroundPosition: "175% 0" }, { opacity: 0, backgroundPosition: "175% 0", offset: .92 }, { opacity: 1, backgroundPosition: "175% 0", offset: .935 },
+      // Act 3 (.58 - 1): Car Detailing Solutions comes out, rule and sub, the polish sweep wipes the paint clean, sheen
+      add(els.word,    [{ opacity: 0, transform: "translateY(22px)" }, { opacity: 0, transform: "translateY(22px)", offset: .58, easing: E },
+                        { opacity: 1, transform: "none", offset: .68 }, { opacity: 1, transform: "none" }]);
+      add(els.rule,    [{ transform: "scaleX(0)" }, { transform: "scaleX(0)", offset: .66, easing: E }, { transform: "scaleX(1)", offset: .74 }, { transform: "scaleX(1)" }]);
+      add(els.sub,     [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 0, transform: "translateY(10px)", offset: .7, easing: E },
+                        { opacity: 1, transform: "none", offset: .78 }, { opacity: 1, transform: "none" }]);
+      add(els.swirls,  [{ clipPath: "inset(0 0 0 0%)" }, { clipPath: "inset(0 0 0 0%)", offset: .64, easing: IO }, { clipPath: "inset(0 0 0 100%)", offset: .94 }, { clipPath: "inset(0 0 0 100%)" }]);
+      add(els.pad,     [{ opacity: 0, transform: "translateX(-100%)" }, { opacity: 0, transform: "translateX(-100%)", offset: .62 },
+                        { opacity: 1, transform: "translateX(-55%)", offset: .65, easing: IO }, { opacity: 1, transform: "translateX(" + w + "px)", offset: .94 },
+                        { opacity: 0, transform: "translateX(" + (w + 60) + "px)", offset: .97 }, { opacity: 0, transform: "translateX(" + (w + 60) + "px)" }]);
+      add(els.sheen,   [{ opacity: 0, backgroundPosition: "175% 0" }, { opacity: 0, backgroundPosition: "175% 0", offset: .93 }, { opacity: 1, backgroundPosition: "175% 0", offset: .945 },
                         { opacity: 1, backgroundPosition: "-75% 0", offset: .995 }, { opacity: 0, backgroundPosition: "-75% 0" }]);
     }
     var pin = (function () { var m = /[?&]scrub=([\d.]+)/.exec(location.search); return m ? Math.max(0, Math.min(1, parseFloat(m[1]))) : null; })();
