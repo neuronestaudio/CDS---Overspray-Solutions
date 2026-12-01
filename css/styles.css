@@ -959,7 +959,7 @@ html.splash-off .splash2{display:none}   /* return visit within the session: no 
 /* =========================================================================
    CDS brand scrub — pinned stage, keyframed by scroll progress (main.js)
    ========================================================================= */
-.cds-scrub{position:relative;height:240vh;background:#08080a;border-block:1px solid var(--line)}
+.cds-scrub{position:relative;height:380vh;background:#08080a;border-block:1px solid var(--line)}
 .cds-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;isolation:isolate}
 /* clean dark paint: overhead light, soft reflection band */
 .cds-paint{position:absolute;inset:0;z-index:0;background:
@@ -990,6 +990,42 @@ html.splash-off .splash2{display:none}   /* return visit within the session: no 
   font-size:clamp(.6rem,1.05vw,.78rem);color:var(--muted-2);opacity:0}
 .cds-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:4;font-family:"DM Sans";font-size:.62rem;letter-spacing:.3em;
   text-transform:uppercase;color:var(--muted-2);white-space:nowrap}
+/* act 1 of the brand stage: the four coating stages as glass cards on the scratched paint */
+.cds-steps{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(12px,2.2vh,22px);padding:calc(74px + 1.5vh) var(--gutter) 64px;will-change:opacity,transform;pointer-events:none}
+.cds-steps__head{text-align:center}
+.cds-steps__head .h-sec{font-size:clamp(1.5rem,3vw,2.5rem);margin-top:10px}
+.cds-steps__line{width:min(1080px,100%);height:2px;border-radius:2px;transform:scaleX(0);transform-origin:center;
+  background:linear-gradient(90deg,transparent,var(--accent) 12%,var(--accent) 88%,transparent);box-shadow:0 0 18px rgba(225,29,42,.45)}
+.cds-steps__row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);width:min(1080px,100%)}
+.cds-step{opacity:0;transform:translateY(40px);padding:9px 9px 14px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 26px 50px -30px rgba(0,0,0,.95);will-change:opacity,transform}
+.cds-step__fig{position:relative;margin:0;width:100%;height:min(34vh,300px);border-radius:10px;overflow:hidden;background:#0a0a0d}
+.cds-step__fig img{width:100%;height:100%;object-fit:cover;display:block}
+.cds-step__fig::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.38),transparent 42%,transparent 72%,rgba(0,0,0,.3))}
+.cds-step__fig b{position:absolute;left:12px;top:8px;z-index:1;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:1;font-size:clamp(1.9rem,3.2vw,2.8rem);
+  background:linear-gradient(180deg,#fff 0%,#9aa0aa 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 4px 12px rgba(0,0,0,.75))}
+.cds-step__fig i{position:absolute;right:8px;top:8px;z-index:1;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#ff6b76;
+  background:rgba(10,10,13,.6);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cds-step__fig i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cds-step h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(1.15rem,1.6vw,1.5rem);letter-spacing:.05em;margin:12px 0 4px;color:#fff;line-height:1}
+.cds-step p{margin:0;font-family:"DM Sans",sans-serif;font-size:.8rem;line-height:1.45;color:var(--muted)}
+.cds-scrub.is-static .cds-steps{position:relative;inset:auto;opacity:1;padding:40px var(--gutter) 10px;pointer-events:auto}
+.cds-scrub.is-static .cds-step{opacity:1;transform:none}
+.cds-scrub.is-static .cds-steps__line{transform:none}
+@media(max-width:700px){
+  .cds-steps{padding:84px var(--gutter) 60px;gap:10px}
+  .cds-steps__head .h-sec{font-size:clamp(1.35rem,6vw,1.8rem)}
+  .cds-steps__row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cds-step{padding:7px 7px 10px}
+  .cds-step__fig{height:min(21vh,170px)}
+  .cds-step h3{font-size:1.05rem;margin-top:9px}
+  .cds-step p{font-size:.72rem;line-height:1.35}
+}
+@media(max-height:700px) and (min-width:701px){.cds-step__fig{height:min(30vh,220px)}.cds-step p{display:none}}
 /* no Web Animations or reduced motion: the finished state, unpinned */
 .cds-scrub.is-static{height:auto}
 .cds-scrub.is-static .cds-stage{position:relative;height:auto;min-height:clamp(360px,60vh,560px);padding:clamp(48px,8vh,96px) 0}
@@ -997,7 +1033,7 @@ html.splash-off .splash2{display:none}   /* return visit within the session: no 
 .cds-scrub.is-static .cds-rule{transform:none}
 .cds-scrub.is-static .cds-swirls,.cds-scrub.is-static .cds-hint,.cds-scrub.is-static .cds-pad{display:none}
 @media(max-width:600px){
-  .cds-scrub{height:210vh}
+  .cds-scrub{height:340vh}
   .cds-stack{width:min(86vw,440px)}
   .cds-para-sub{letter-spacing:.22em;padding:0 18px}
   .cds-pad{width:44vw}

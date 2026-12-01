@@ -281,7 +281,8 @@
     var stage = sec.querySelector(".cds-stage");
     var k = function (n) { return sec.querySelector('[data-k="' + n + '"]'); };
     var els = { swirls: k("swirls"), pad: k("pad"), outline: k("outline"), red: k("red"), word: k("word"),
-                sheen: k("sheen"), rule: k("rule"), sub: k("sub"), hint: k("hint") };
+                sheen: k("sheen"), rule: k("rule"), sub: k("sub"), hint: k("hint"),
+                steps: k("steps"), line: k("line"), step1: k("step1"), step2: k("step2"), step3: k("step3"), step4: k("step4") };
     if (reduceMotion || !(els.red && els.red.animate)) { sec.classList.add("is-static"); return; }
     var E = "cubic-bezier(.16,1,.3,1)", POP = "cubic-bezier(.34,1.56,.64,1)", IO = "cubic-bezier(.4,0,.2,1)";
     var DUR = 1000, anims = [];
@@ -293,22 +294,32 @@
     function build() {
       anims.forEach(function (a) { a.cancel(); }); anims = [];
       var w = stage.clientWidth || window.innerWidth;
-      add(els.hint,    [{ opacity: 1 }, { opacity: 1, offset: .05 }, { opacity: 0, offset: .12 }, { opacity: 0 }]);
-      add(els.outline, [{ opacity: 0, transform: "translateY(46px) scale(.82)" }, { opacity: 0, transform: "translateY(46px) scale(.82)", offset: .05, easing: POP },
-                        { opacity: 1, transform: "none", offset: .25 }, { opacity: 1, transform: "none" }]);
-      add(els.red,     [{ opacity: 0, transform: "scale(.94)", filter: "brightness(2.2)" }, { opacity: 0, transform: "scale(.94)", filter: "brightness(2.2)", offset: .17, easing: E },
-                        { opacity: 1, transform: "none", filter: "brightness(1.7)", offset: .31 }, { opacity: 1, transform: "none", filter: "brightness(1)", offset: .44 },
-                        { opacity: 1, transform: "none", filter: "brightness(1)" }]);
-      add(els.word,    [{ opacity: 0, transform: "translateY(22px)" }, { opacity: 0, transform: "translateY(22px)", offset: .37, easing: E },
-                        { opacity: 1, transform: "none", offset: .53 }, { opacity: 1, transform: "none" }]);
-      add(els.rule,    [{ transform: "scaleX(0)" }, { transform: "scaleX(0)", offset: .5, easing: E }, { transform: "scaleX(1)", offset: .64 }, { transform: "scaleX(1)" }]);
-      add(els.sub,     [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 0, transform: "translateY(10px)", offset: .56, easing: E },
+      // Act 1 (0 - .58): the four coating stages rise in on the scratched paint, then clear
+      add(els.hint,    [{ opacity: 1 }, { opacity: 1, offset: .03 }, { opacity: 0, offset: .08 }, { opacity: 0 }]);
+      add(els.line,    [{ transform: "scaleX(0)" }, { transform: "scaleX(0)", offset: .06, easing: IO }, { transform: "scaleX(1)", offset: .42 }, { transform: "scaleX(1)" }]);
+      [els.step1, els.step2, els.step3, els.step4].forEach(function (st, i) {
+        var s0 = .08 + i * .09, s1 = s0 + .09;
+        add(st, [{ opacity: 0, transform: "translateY(40px)" }, { opacity: 0, transform: "translateY(40px)", offset: s0, easing: E },
+                 { opacity: 1, transform: "none", offset: s1 }, { opacity: 1, transform: "none" }]);
+      });
+      add(els.steps,   [{ opacity: 1, transform: "none" }, { opacity: 1, transform: "none", offset: .5, easing: IO },
+                        { opacity: 0, transform: "translateY(-26px) scale(.97)", offset: .58 }, { opacity: 0, transform: "translateY(-26px) scale(.97)" }]);
+      // Act 2 (.58 - 1): the mark pops, the red fills, the strapline follows, the paint is wiped clean
+      add(els.outline, [{ opacity: 0, transform: "translateY(46px) scale(.82)" }, { opacity: 0, transform: "translateY(46px) scale(.82)", offset: .58, easing: POP },
                         { opacity: 1, transform: "none", offset: .7 }, { opacity: 1, transform: "none" }]);
-      add(els.swirls,  [{ clipPath: "inset(0 0 0 0%)" }, { clipPath: "inset(0 0 0 0%)", offset: .46, easing: IO }, { clipPath: "inset(0 0 0 100%)", offset: .9 }, { clipPath: "inset(0 0 0 100%)" }]);
-      add(els.pad,     [{ opacity: 0, transform: "translateX(-100%)" }, { opacity: 0, transform: "translateX(-100%)", offset: .44 },
-                        { opacity: 1, transform: "translateX(-55%)", offset: .48, easing: IO }, { opacity: 1, transform: "translateX(" + w + "px)", offset: .9 },
-                        { opacity: 0, transform: "translateX(" + (w + 60) + "px)", offset: .94 }, { opacity: 0, transform: "translateX(" + (w + 60) + "px)" }]);
-      add(els.sheen,   [{ opacity: 0, backgroundPosition: "175% 0" }, { opacity: 0, backgroundPosition: "175% 0", offset: .87 }, { opacity: 1, backgroundPosition: "175% 0", offset: .89 },
+      add(els.red,     [{ opacity: 0, transform: "scale(.94)", filter: "brightness(2.2)" }, { opacity: 0, transform: "scale(.94)", filter: "brightness(2.2)", offset: .66, easing: E },
+                        { opacity: 1, transform: "none", filter: "brightness(1.7)", offset: .75 }, { opacity: 1, transform: "none", filter: "brightness(1)", offset: .82 },
+                        { opacity: 1, transform: "none", filter: "brightness(1)" }]);
+      add(els.word,    [{ opacity: 0, transform: "translateY(22px)" }, { opacity: 0, transform: "translateY(22px)", offset: .78, easing: E },
+                        { opacity: 1, transform: "none", offset: .87 }, { opacity: 1, transform: "none" }]);
+      add(els.rule,    [{ transform: "scaleX(0)" }, { transform: "scaleX(0)", offset: .84, easing: E }, { transform: "scaleX(1)", offset: .91 }, { transform: "scaleX(1)" }]);
+      add(els.sub,     [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 0, transform: "translateY(10px)", offset: .87, easing: E },
+                        { opacity: 1, transform: "none", offset: .94 }, { opacity: 1, transform: "none" }]);
+      add(els.swirls,  [{ clipPath: "inset(0 0 0 0%)" }, { clipPath: "inset(0 0 0 0%)", offset: .62, easing: IO }, { clipPath: "inset(0 0 0 100%)", offset: .94 }, { clipPath: "inset(0 0 0 100%)" }]);
+      add(els.pad,     [{ opacity: 0, transform: "translateX(-100%)" }, { opacity: 0, transform: "translateX(-100%)", offset: .6 },
+                        { opacity: 1, transform: "translateX(-55%)", offset: .63, easing: IO }, { opacity: 1, transform: "translateX(" + w + "px)", offset: .94 },
+                        { opacity: 0, transform: "translateX(" + (w + 60) + "px)", offset: .97 }, { opacity: 0, transform: "translateX(" + (w + 60) + "px)" }]);
+      add(els.sheen,   [{ opacity: 0, backgroundPosition: "175% 0" }, { opacity: 0, backgroundPosition: "175% 0", offset: .93 }, { opacity: 1, backgroundPosition: "175% 0", offset: .945 },
                         { opacity: 1, backgroundPosition: "-75% 0", offset: .995 }, { opacity: 0, backgroundPosition: "-75% 0" }]);
     }
     var pin = (function () { var m = /[?&]scrub=([\d.]+)/.exec(location.search); return m ? Math.max(0, Math.min(1, parseFloat(m[1]))) : null; })();
