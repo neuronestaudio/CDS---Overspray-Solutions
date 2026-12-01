@@ -87,7 +87,8 @@ PROCESS = [
 ]
 
 SERVICES = [
-    ("mobile-deluxe-car-detailing.html", "Mobile car detailing"),   # pinned first on every page
+    ("car-detailing-melbourne.html", "Car detailing from $99"),   # pinned first on every page
+    ("truck-detailing-melbourne.html", "Truck &amp; heavy vehicle detailing"),
     ("ceramic-coating-melbourne.html", "Ceramic &amp; graphene coating"),
     ("graphene-coating-melbourne.html", "Graphene coating"),
     ("paint-correction-melbourne.html", "Paint correction"),
@@ -134,4 +135,29 @@ MOBILE_DETAIL = [
     "Detail and the Full Deluxe are both done at your place, car or truck, and Andy will tell you "
     "honestly whether the paint would benefit from correction or protection next. "
     "<a href=\"mobile-deluxe-car-detailing.html\">Mobile detailing explained</a>.",
+]
+
+# Pinned detailing FAQ (second pinned FAQ on every page, after mobile-or-studio): the suburb
+# pages have to answer "do you do auto detailing here, or only coatings?" for local search.
+DETAIL_Q = [
+    "Do you do car detailing in {suburb}, or only ceramic coatings?",
+    "Can I book just a detail in {suburb}, without a coating?",
+    "Is mobile auto detailing available in {suburb}?",
+    "What does a car detail in {suburb} cost?",
+]
+DETAIL_A = [
+    "Auto detailing is a core service, not an add-on. In {suburb} you can book a Standard Detail from $99 "
+    "or the Full Deluxe for a car, ute, van or truck, done at your place or in the Berwick studio, with no "
+    "coating required.",
+    "Yes. Most {suburb} bookings are details rather than coatings: a Standard Detail for a regular clean-up, "
+    "from $99, or the Full Deluxe when the car needs a proper reset inside and out. Andy quotes the exact "
+    "price for your vehicle when you book.",
+    "Car detailing from $99 is available mobile across {suburb} and the surrounding suburbs, and at the "
+    "studio in Berwick. Standard Detail or Full Deluxe, cars and trucks, and the same owner-operator on every job.",
+    "Mobile auto detailing in {suburb} starts at $99 for a Standard Detail on a standard-size car. Larger "
+    "vehicles, trucks and heavily soiled interiors are quoted when you book, and the Full Deluxe is priced "
+    "on the car. There is no obligation to add a coating.",
+    "You can book a detail on its own in {suburb}: a Standard Detail from $99 or the Full Deluxe, mobile at "
+    "your home or workplace or at the Berwick studio. If the paint would benefit from correction or a coating, "
+    "Andy will say so, and if it would not, he will say that too.",
 ]

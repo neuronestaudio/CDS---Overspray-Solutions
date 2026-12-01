@@ -14,9 +14,10 @@
     var splashOff = document.documentElement.classList.contains("splash-off");
     if (qaMode || splashOff) {
       splash2.classList.add("done"); // already hidden (return visit) or QA: no animation
+      document.documentElement.classList.add("splash-off"); // and the hero entrance runs straight away
     } else {
       try { sessionStorage.setItem("cds_splash_seen", "1"); } catch (e) {} // seen this session
-      setTimeout(function () { splash2.classList.add("done"); }, 3000);
+      setTimeout(function () { splash2.classList.add("done"); }, 3700);
     }
   }
 
@@ -43,6 +44,24 @@
       i = (i + 1) % words.length;
       words[i].classList.add("is-on");
     }, 4200);
+  })();
+
+  /* ---------- Hero parallax: the film drifts slower than the page, the copy lifts away ---------- */
+  (function () {
+    var bg = document.querySelector("[data-hero-bg]"), cp = document.querySelector("[data-hero-copy]");
+    if (!bg || reduceMotion) return;
+    var ticking = false;
+    function frame() {
+      ticking = false;
+      var y = window.scrollY || window.pageYOffset || 0, h = window.innerHeight || 800;
+      if (y > h * 1.3) return;
+      bg.style.transform = "translate3d(0," + (y * 0.28).toFixed(1) + "px,0)";
+      if (cp) {
+        cp.style.transform = "translate3d(0," + (y * 0.16).toFixed(1) + "px,0)";
+        cp.style.opacity = Math.max(0, 1 - y / (h * 0.7)).toFixed(3);
+      }
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
   })();
 
   /* ---------- Nav glass on scroll (sentinel, not scroll listener) ---------- */

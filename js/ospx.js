@@ -11,7 +11,10 @@
   var REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var active = 0, timer = null, visible = false;
   // default to the Paint Correction card (looks the strongest as the opener)
-  for (var di = 0; di < n; di++) { if (/paint correction/i.test(cards[di].textContent)) { active = di; break; } }
+  // open the deck on Car Detailing when it is in the deck (services hub), else on Paint Correction (home)
+  var found = false;
+  for (var di = 0; di < n; di++) { var ttl = cards[di].querySelector(".ospx-title"); if (ttl && /car detailing/i.test(ttl.textContent)) { active = di; found = true; break; } }
+  if (!found) { for (var dj = 0; dj < n; dj++) { if (/paint correction/i.test(cards[dj].textContent)) { active = dj; break; } } }
 
   var curEl = root.querySelector("[data-ospx-cur]");
   var totalEl = root.querySelector("[data-ospx-total]");

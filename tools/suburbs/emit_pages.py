@@ -20,7 +20,7 @@ import mode_pool as MP
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 BASE = "https://cardetailingsolutions.com.au"  # the live domain since 18 Sep 2026; never the vercel.app host
-CSSV = "80"
+CSSV = "81"
 MAPJSV = "4"
 ZONE_COLOUR = {"casey": "#e5484d", "south": "#e8a33d", "east": "#9b7bea",
                "hills": "#3fb67a", "north": "#4aa3d8", "bay": "#22b8c9",
@@ -196,7 +196,7 @@ def suburb_page(slug):
         n, (" " + pc) if pc else "")
     where = ("mobile across %s or at our studio right here" % n) if km == 0 else (
         "mobile in %s or at our Berwick studio, about %d km away" % (n, km))
-    desc = "%s in %s%s. Mobile car detailing, certified GYEON &amp; ONYX coatings and paint correction, owner-operated, %s." % (
+    desc = "%s in %s%s. Mobile auto detailing from $99, certified GYEON &amp; ONYX coatings and paint correction, owner-operated, %s." % (
         HOOK[arch], n, (" " + pc) if pc else "", where)
 
     lede = fill(pick_one(SP.LEDES, slug, "lede"), r)
@@ -215,7 +215,8 @@ def suburb_page(slug):
     # three rotating parts so it does not become the block every page shares verbatim.
     mode_a = " ".join([MP.OPEN_HOME if km == 0 else pick_one(MP.OPEN, slug, "mo"),
                        MP.CORE[arch], pick_one(MP.CLOSE, slug, "mc")])
-    faqs = [(fill(pick_one(MP.QUESTIONS, slug, "mq"), r), fill(mode_a, r))]
+    faqs = [(fill(pick_one(MP.QUESTIONS, slug, "mq"), r), fill(mode_a, r)),
+            (fill(pick_one(SP.DETAIL_Q, slug, "dq"), r), fill(pick_one(SP.DETAIL_A, slug, "da"), r))]
     faqs += [(fill(q, r), fill(a, r)) for q, a in pick(A["faqs"], 3, slug, "faq")]
     steps = pick_one(SP.PROCESS, slug, "proc")
     svc = [SP.SERVICES[0]] + pick(SP.SERVICES[1:], 6, slug, "svc")   # mobile detailing always first
@@ -260,7 +261,13 @@ def suburb_page(slug):
 
     ld = [
         {"@context": "https://schema.org", "@type": "Service",
-         "serviceType": "Mobile car detailing, ceramic coating, paint correction and paint protection",
+         "serviceType": "Mobile car and auto detailing, truck detailing, ceramic coating, paint correction and paint protection",
+         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Detailing and coating packages", "itemListElement": [
+             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Standard Detail"},
+              "priceSpecification": {"@type": "PriceSpecification", "minPrice": 99, "priceCurrency": "AUD"}},
+             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Full Deluxe Detail"}},
+             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "5 Year Ceramic Coating"}},
+             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "10 Year Ceramic Coating"}}]},
          "name": "Mobile Detailing &amp; Ceramic Coating %s" % n, "url": "%s/%s.html" % (BASE, ps),
          "areaServed": {"@type": "City", "name": n + ((" " + pc) if pc else ""),
                         "containedInPlace": {"@type": "AdministrativeArea", "name": "Victoria, Australia"}},
@@ -306,10 +313,10 @@ def suburb_page(slug):
     </div>
     <div class="sb-mobile reveal">
       <div class="sb-mobile__copy">
-        <span class="eyebrow">Mobile detailing</span>
+        <span class="eyebrow">Mobile auto detailing &middot; from $99</span>
         <h2 class="h-sec">{h_mob}</h2>
         <p>{mob}</p>
-        <div class="lp-actions" style="margin-top:22px"><a href="index.html#contact" class="btn btn-primary">Book a mobile detail {ARROW}</a><a href="mobile-deluxe-car-detailing.html" class="btn btn-ghost">Mobile Deluxe Car Detailing</a></div>
+        <div class="lp-actions" style="margin-top:22px"><a href="index.html#contact" class="btn btn-primary">Book a mobile detail {ARROW}</a><a href="car-detailing-melbourne.html" class="btn btn-ghost">Car detailing packages</a></div>
       </div>
       <img class="sb-mobile__img" src="assets/img/interior.jpeg" alt="Car interior after a CDS deluxe detail" width="1347" height="1167" loading="lazy" decoding="async">
     </div>
@@ -576,7 +583,13 @@ def home_ld(facts):
                                            "longitude": round(STUDIO[0], 4)},
                            "geoRadius": str(facts["radius"] * 1000)},
             "hasMap": BASE + "/service-areas.html",
-            "knowsAbout": ["Mobile car detailing", "Truck detailing", "Ceramic coating", "Graphene coating", "Paint correction", "Paint protection",
+            "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Detailing and coating packages", "itemListElement": [
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Standard Detail"},
+                 "priceSpecification": {"@type": "PriceSpecification", "minPrice": 99, "priceCurrency": "AUD"}},
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Full Deluxe Detail"}},
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "5 Year Ceramic Coating"}},
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "10 Year Ceramic Coating"}}]},
+            "knowsAbout": ["Mobile car detailing", "Auto detailing", "Truck detailing", "Ceramic coating", "Graphene coating", "Paint correction", "Paint protection",
                            "Overspray removal", "Industrial fallout removal"]}
 
 
