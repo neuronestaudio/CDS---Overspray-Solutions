@@ -274,34 +274,54 @@
     if (vheroEl) vheroEl.style.minHeight = "760px"; // same, for the video hero (100svh would eat tall windows)
   }
 
-  /* ---------- CDS band: word reveal + scroll-driven scratched->clean wipe ---------- */
+  /* ---------- CDS brand scrub: scroll progress drives paused Web Animations (true keyframes) ---------- */
   (function () {
-    var band = document.querySelector(".cds-para[data-parallax]");
-    if (!band) return;
-    function setWipe(pct) {
-      band.style.setProperty("--wipe", pct + "%");
-      band.style.setProperty("--wipe-op", pct > 1 && pct < 99 ? "1" : "0");
+    var sec = document.querySelector("[data-scrub]");
+    if (!sec) return;
+    var stage = sec.querySelector(".cds-stage");
+    var k = function (n) { return sec.querySelector('[data-k="' + n + '"]'); };
+    var els = { swirls: k("swirls"), pad: k("pad"), outline: k("outline"), red: k("red"), word: k("word"),
+                sheen: k("sheen"), rule: k("rule"), sub: k("sub"), hint: k("hint") };
+    if (reduceMotion || !(els.red && els.red.animate)) { sec.classList.add("is-static"); return; }
+    var E = "cubic-bezier(.16,1,.3,1)", POP = "cubic-bezier(.34,1.56,.64,1)", IO = "cubic-bezier(.4,0,.2,1)";
+    var DUR = 1000, anims = [];
+    function add(el, frames) {
+      if (!el) return;
+      var a = el.animate(frames, { duration: DUR, fill: "both", easing: "linear" });
+      a.pause(); anims.push(a);
     }
-    if (reduceMotion) { band.classList.add("lit"); setWipe(100); return; } // show clean, no motion
-    if (qaMode) { band.classList.add("lit"); setWipe(55); return; }        // mid-wipe for screenshots
-    // two-way word reveal: light up on the way in, fall back out on scroll-up
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        band.classList.toggle("lit", e.isIntersecting && e.intersectionRatio >= 0.35);
-      });
-    }, { threshold: [0, 0.35, 0.6] }).observe(band);
-    // scroll-driven wipe: rAF only runs while the band is on screen
-    var running = false;
-    function tick() {
-      var r = band.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight;
-      var p = (vh - r.top) / (vh + r.height);              // 0 entering from bottom -> 1 leaving top
-      var w = Math.max(0, Math.min(1, (p - 0.12) / 0.62)); // do the wipe through the middle of the pass
-      setWipe(+(w * 100).toFixed(1));
-      if (r.bottom > 0 && r.top < vh) requestAnimationFrame(tick); else running = false;
+    function build() {
+      anims.forEach(function (a) { a.cancel(); }); anims = [];
+      var w = stage.clientWidth || window.innerWidth;
+      add(els.hint,    [{ opacity: 1 }, { opacity: 1, offset: .05 }, { opacity: 0, offset: .12 }, { opacity: 0 }]);
+      add(els.outline, [{ opacity: 0, transform: "translateY(46px) scale(.82)" }, { opacity: 0, transform: "translateY(46px) scale(.82)", offset: .05, easing: POP },
+                        { opacity: 1, transform: "none", offset: .25 }, { opacity: 1, transform: "none" }]);
+      add(els.red,     [{ opacity: 0, transform: "scale(.94)", filter: "brightness(2.2)" }, { opacity: 0, transform: "scale(.94)", filter: "brightness(2.2)", offset: .17, easing: E },
+                        { opacity: 1, transform: "none", filter: "brightness(1.7)", offset: .31 }, { opacity: 1, transform: "none", filter: "brightness(1)", offset: .44 },
+                        { opacity: 1, transform: "none", filter: "brightness(1)" }]);
+      add(els.word,    [{ opacity: 0, transform: "translateY(22px)" }, { opacity: 0, transform: "translateY(22px)", offset: .37, easing: E },
+                        { opacity: 1, transform: "none", offset: .53 }, { opacity: 1, transform: "none" }]);
+      add(els.rule,    [{ transform: "scaleX(0)" }, { transform: "scaleX(0)", offset: .5, easing: E }, { transform: "scaleX(1)", offset: .64 }, { transform: "scaleX(1)" }]);
+      add(els.sub,     [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 0, transform: "translateY(10px)", offset: .56, easing: E },
+                        { opacity: 1, transform: "none", offset: .7 }, { opacity: 1, transform: "none" }]);
+      add(els.swirls,  [{ clipPath: "inset(0 0 0 0%)" }, { clipPath: "inset(0 0 0 0%)", offset: .46, easing: IO }, { clipPath: "inset(0 0 0 100%)", offset: .9 }, { clipPath: "inset(0 0 0 100%)" }]);
+      add(els.pad,     [{ opacity: 0, transform: "translateX(-100%)" }, { opacity: 0, transform: "translateX(-100%)", offset: .44 },
+                        { opacity: 1, transform: "translateX(-55%)", offset: .48, easing: IO }, { opacity: 1, transform: "translateX(" + w + "px)", offset: .9 },
+                        { opacity: 0, transform: "translateX(" + (w + 60) + "px)", offset: .94 }, { opacity: 0, transform: "translateX(" + (w + 60) + "px)" }]);
+      add(els.sheen,   [{ opacity: 0, backgroundPosition: "175% 0" }, { opacity: 0, backgroundPosition: "175% 0", offset: .87 }, { opacity: 1, backgroundPosition: "175% 0", offset: .89 },
+                        { opacity: 1, backgroundPosition: "-75% 0", offset: .995 }, { opacity: 0, backgroundPosition: "-75% 0" }]);
     }
-    new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting && !running) { running = true; requestAnimationFrame(tick); }
-    }, { threshold: 0 }).observe(band);
+    var pin = (function () { var m = /[?&]scrub=([\d.]+)/.exec(location.search); return m ? Math.max(0, Math.min(1, parseFloat(m[1]))) : null; })();
+    function progress() {
+      var r = sec.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight;
+      return Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)));
+    }
+    function apply() { var t = (pin !== null ? pin : progress()) * DUR; for (var i = 0; i < anims.length; i++) anims[i].currentTime = t; }
+    var ticking = false;
+    function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; apply(); }); }
+    build(); apply();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", function () { build(); apply(); });
   })();
 
   /* ---------- Reviews carousel ---------- */

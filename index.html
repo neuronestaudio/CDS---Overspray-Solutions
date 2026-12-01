@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=83">
+<link rel="stylesheet" href="css/styles.css?v=85">
 <meta property="og:title" content="CDS - Mobile Car Detailing, Ceramic Coatings &amp; Paint Correction, Melbourne">
 <meta property="og:description" content="Mobile car detailing, ceramic coatings and paint correction. We come to you, or you bring the car to our Berwick studio.">
 <meta property="og:type" content="website">
@@ -206,14 +206,26 @@ if(_p.get('qa')!=='1'&&sessionStorage.getItem('cds_splash_seen'))document.docume
   </div>
 </section>
 
-<!-- ============ CDS PARALLAX BAND ============ -->
-<section class="cds-para" data-parallax>
-  <span class="cds-clean" aria-hidden="true"></span>
-  <span class="cds-wipe-line" aria-hidden="true"></span>
-  <div class="cds-logo-wrap">
-    <img class="cds-logo" src="assets/img/logo-cds.png" alt="CDS - Car Detailing Solutions" loading="lazy">
-    <span class="cds-rule" aria-hidden="true"></span>
-    <span class="cds-para-sub">Experts in paint correction &middot; Premium paint protection</span>
+<!-- ============ CDS BRAND SCRUB ============ -->
+<!-- Pinned stage, keyframed by scroll progress (main.js, Web Animations paused + currentTime):
+     swirl-marked paint, the CDS outline pops, the red fills in, the strapline follows, then a polisher
+     pass wipes the paint clean and a chrome sweep crosses the mark. ?scrub=0.55 pins a progress for QA. -->
+<section class="cds-scrub" id="brand" data-scrub aria-label="Car Detailing Solutions">
+  <div class="cds-stage">
+    <div class="cds-paint" aria-hidden="true"></div>
+    <div class="cds-swirls" aria-hidden="true" data-k="swirls"></div>
+    <span class="cds-pad" aria-hidden="true" data-k="pad"></span>
+    <div class="cds-lockup">
+      <span class="cds-stack">
+        <img class="cds-l cds-l-outline" data-k="outline" src="assets/img/splash-outline.png" alt="" width="884" height="379" loading="lazy">
+        <img class="cds-l cds-l-red" data-k="red" src="assets/img/splash-red.png" alt="" width="884" height="379" loading="lazy">
+        <img class="cds-l cds-l-word" data-k="word" src="assets/img/splash-word.png" alt="CDS - Car Detailing Solutions" width="884" height="379" loading="lazy">
+        <span class="cds-l cds-l-sheen" data-k="sheen" aria-hidden="true"></span>
+      </span>
+      <span class="cds-rule" data-k="rule" aria-hidden="true"></span>
+      <span class="cds-para-sub" data-k="sub">Experts in paint correction &middot; Premium paint protection</span>
+    </div>
+    <span class="cds-hint" data-k="hint" aria-hidden="true">Keep scrolling</span>
   </div>
 </section>
 
@@ -951,7 +963,7 @@ if(_p.get('qa')!=='1'&&sessionStorage.getItem('cds_splash_seen'))document.docume
   <button class="lb-btn lb-next" id="lbNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
 </div>
 
-<script src="js/main.js?v=52"></script>
+<script src="js/main.js?v=53"></script>
 <script src="js/booking.js?v=32"></script>
 <script src="js/ospx.js?v=3"></script>
 <script src="js/why-gallery.js?v=2"></script>
