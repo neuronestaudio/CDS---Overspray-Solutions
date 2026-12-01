@@ -1886,8 +1886,8 @@ html:not(.splash-off) .vhero{--splash:3s}            /* first landing: wait for 
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .9 0 0 0 0 .9 0 0 0 0 .95 0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
   background-size:320px 320px}
 .vhero-scrim{z-index:2;background:
-  radial-gradient(70% 60% at 50% 48%,rgba(6,6,9,.1) 0%,rgba(6,6,9,.55) 100%),
-  linear-gradient(180deg,rgba(6,6,9,.62) 0%,rgba(6,6,9,.4) 22%,rgba(6,6,9,.4) 100%)}
+  radial-gradient(70% 60% at 50% 48%,rgba(6,6,9,.22) 0%,rgba(6,6,9,.66) 100%),
+  linear-gradient(180deg,rgba(6,6,9,.74) 0%,rgba(6,6,9,.55) 22%,rgba(6,6,9,.55) 100%)}   /* Dion 1 Dec: ~15% more shade so the heading leads */
 .vhero-feather{position:absolute;left:0;right:0;bottom:0;height:clamp(120px,18vh,200px);z-index:3;pointer-events:none;
   background:linear-gradient(180deg,rgba(10,10,12,0) 0%,var(--bg) 100%)}
 .vhero-inner{padding-block:clamp(104px,13vh,150px) clamp(110px,14vh,160px);will-change:transform,opacity}
