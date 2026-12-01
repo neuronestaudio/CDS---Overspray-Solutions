@@ -17,7 +17,7 @@
       document.documentElement.classList.add("splash-off"); // and the hero entrance runs straight away
     } else {
       try { sessionStorage.setItem("cds_splash_seen", "1"); } catch (e) {} // seen this session
-      setTimeout(function () { splash2.classList.add("done"); }, 3700);
+      setTimeout(function () { splash2.classList.add("done"); }, 2600);
     }
   }
 

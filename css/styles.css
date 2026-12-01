@@ -438,8 +438,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .rev-card{
   flex:0 0 clamp(292px,33vw,440px);box-sizing:border-box;margin:0;
   border:1px solid var(--line);border-radius:var(--r-card);background:var(--bg-2);
-  padding:clamp(26px,2.4vw,36px);display:flex;flex-direction:column;gap:16px;
+  --rp:clamp(26px,2.4vw,36px);padding:var(--rp);display:flex;flex-direction:column;gap:16px;
 }
+.rev-card .rev-shot{position:relative;display:block;margin:calc(var(--rp) * -1) calc(var(--rp) * -1) 0;aspect-ratio:16/10;overflow:hidden;background:#0a0a0d}
+.rev-card .rev-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.rev-card .rev-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,13,0) 52%,var(--bg-2) 100%)}
 .rev-card .stars{color:var(--accent);font-size:1rem;letter-spacing:2px}
 .rev-card blockquote{
   margin:0;font-family:"DM Sans";font-weight:500;
@@ -929,7 +932,7 @@ body.hero-v-b .hero-cds{display:inline-flex}
    ========================================================================= */
 .splash2{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
   background:radial-gradient(64% 60% at 50% 52%,rgba(3,3,5,.58),rgba(3,3,5,0) 72%),linear-gradient(rgba(6,6,8,.52),rgba(6,6,8,.52)),url("../assets/img/carbon-fiber-1.jpg") center/cover no-repeat,#08080a;
-  animation:splash2Out .7s var(--ease) 2.9s forwards}
+  animation:splash2Out .6s var(--ease) 1.9s forwards}
 .splash2-inner{display:flex;flex-direction:column;align-items:center;gap:20px}
 .splash2-logo{opacity:0;filter:drop-shadow(0 20px 60px rgba(0,0,0,.6));
   animation:splash2In 1s var(--ease) .15s forwards}
@@ -942,7 +945,7 @@ body.hero-v-b .hero-cds{display:inline-flex}
 .splash2-word span:nth-child(3){animation-delay:1.4s}
 .splash2-bar{width:0;height:2px;border-radius:2px;
   background:linear-gradient(90deg,transparent,var(--accent) 30%,var(--accent-hot) 60%,transparent);
-  animation:splashBar 1.2s var(--ease) 1.9s forwards}
+  animation:splashBar .9s var(--ease) .85s forwards}
 @keyframes splash2In{from{opacity:0;transform:scale(.97) translateY(6px)}to{opacity:1;transform:none}}
 @keyframes splashWord{to{opacity:1;transform:none}}
 @keyframes splashBar{to{width:clamp(180px,32vw,280px)}}
@@ -1181,6 +1184,8 @@ html{overflow-x:hidden}
 /* feature card: wide slice on desktop keeps the studio lights + the reflections down the flank */
 .card-photo img.shot-audi{object-position:50% 24%}
 @media (max-width:760px){.card-photo img.shot-audi{object-position:62% 50%}}
+.card-photo img.shot-jeep{object-position:50% 40%}
+@media (max-width:760px){.card-photo img.shot-jeep{object-position:56% 50%}}
 @media (prefers-reduced-motion:reduce){.card-shot-media img{transition:none}.bento .card-shot:hover .card-shot-media img{transform:none}}
 
 
@@ -1919,7 +1924,7 @@ html.wg-lock{overflow:hidden}
 
 /* ---- Hero (1 Dec 2026): Next LVL / Premier recipe on Andy's footage ---- */
 .vhero{--splash:0s;min-height:100svh;align-items:center}
-html:not(.splash-off) .vhero{--splash:3s}            /* first landing: wait for the splash to clear */
+html:not(.splash-off) .vhero{--splash:2s}            /* first landing: wait for the splash to clear */
 .vhero-media{inset:-20% 0 0 0;will-change:transform}
 .vhero-vid{object-position:center center}
 .vhero-grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.34;mix-blend-mode:overlay;
@@ -2000,23 +2005,23 @@ html:not(.splash-off) .vhero{--splash:3s}            /* first landing: wait for 
   .vhero-title i{background-position:30% 50%}
   .beam-red::after{animation:none;opacity:.4}
 }
-/* ---- Splash (1 Dec 2026): outline wipes in, the red fills behind it, strapline, one chrome sweep ---- */
+/* ---- Splash (2 Dec 2026): the finished mark (outline, red and word together) wipes in left to right, ignites, strapline bar, one chrome sweep ---- */
 .splash2-stack{position:relative;display:block;width:min(440px,78vw);aspect-ratio:884/379}
 .splash2-stack img,.s-sheen{position:absolute;inset:0;width:100%;height:100%;display:block}
 .s-outline,.s-red,.s-word{opacity:0;
   -webkit-mask-image:linear-gradient(90deg,#000 0 42%,transparent 58%);mask-image:linear-gradient(90deg,#000 0 42%,transparent 58%);
   -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   -webkit-mask-position:100% 0;mask-position:100% 0}
-.s-outline{animation:sWipe 1s var(--ease) .15s forwards,sGlow 1.5s ease-out .15s forwards}
-.s-red{animation:sWipe 1.1s var(--ease) .8s forwards,sIgnite 1.4s ease-out .8s forwards}
-.s-word{transform:translateY(10px);animation:sWipe .8s var(--ease) 1.65s forwards,sRise .8s var(--ease) 1.65s forwards}
+.s-outline{animation:sWipe .85s var(--ease) .1s forwards,sGlow 1.2s ease-out .1s forwards}
+.s-red{animation:sWipe .85s var(--ease) .1s forwards,sIgnite 1.2s ease-out .1s forwards}
+.s-word{animation:sWipe .85s var(--ease) .1s forwards}
 @keyframes sWipe{from{opacity:1;-webkit-mask-position:100% 0;mask-position:100% 0}to{opacity:1;-webkit-mask-position:0% 0;mask-position:0% 0}}
 @keyframes sGlow{from{filter:brightness(1.9) drop-shadow(0 0 16px rgba(255,255,255,.9))}to{filter:brightness(1) drop-shadow(0 0 0 rgba(255,255,255,0))}}
 @keyframes sIgnite{from{filter:brightness(1.9) saturate(1.25) drop-shadow(0 0 28px rgba(255,40,60,.8))}to{filter:brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255,40,60,0))}}
 @keyframes sRise{from{transform:translateY(10px)}to{transform:none}}
 .s-sheen{opacity:0;-webkit-mask:url("../assets/img/logo-cds.png") center/contain no-repeat;mask:url("../assets/img/logo-cds.png") center/contain no-repeat;
   background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.25) 46%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.25) 54%,transparent 60%);
-  background-size:260% 100%;background-position:175% 0;mix-blend-mode:screen;animation:sSheen 1s ease-in-out 2.1s forwards}
+  background-size:260% 100%;background-position:175% 0;mix-blend-mode:screen;animation:sSheen .9s ease-in-out 1s forwards}
 @keyframes sSheen{from{opacity:1;background-position:175% 0}to{opacity:1;background-position:-75% 0}}
 @media(prefers-reduced-motion:reduce){.s-outline,.s-red,.s-word{animation:none;opacity:1;-webkit-mask:none;mask:none;transform:none}.s-sheen{display:none}}
 /* booking: 'from $99' lead magnet + package tag */
@@ -2341,3 +2346,12 @@ html:not(.splash-off) .vhero{--splash:3s}            /* first landing: wait for 
 .sx[data-zone="outer"] .sx__lbl:not([data-z="outer"]),
 .sx[data-zone="inner"] .sx__lbl:not([data-z="inner"]),
 .sx[data-zone="bay"] .sx__lbl:not([data-z="bay"]){opacity:0!important}
+
+/* ---- Homepage (2 Dec 2026): section heads centred ---- */
+.home .sec-head{margin-inline:auto;text-align:center}
+.home .sec-head .lede,.home .wp-lede{margin-inline:auto}
+.home .svc-list-head{text-align:center}
+.home .wb-head{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.home .wp-head{text-align:center}
+.home .wp-meta{justify-content:center}
+.home .wb-kicker::before{content:"";width:clamp(34px,5vw,72px);height:2px;background:var(--accent);box-shadow:0 0 12px rgba(225,29,42,.6)}
